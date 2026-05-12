@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    HEAD SECTION
+    ============
+    Meta tags tell the browser basic info about our page.
+    - charset: supports all languages including Kannada
+    - viewport: makes it look good on mobile phones (important for farmers!)
+    - title: appears on browser tab
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroLens — AI Crop Disease Diagnosis</title>
+
+  <!-- Google Fonts: Syne (bold headings) + DM Sans (readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Our custom CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <!--
+    Navigation bar at the top.
+    Contains our logo and a call-to-action button.
+  -->
+ <nav class="navbar">
+
+  <div class="nav-logo">
+    <span class="logo-leaf">🌿</span>
+    <span class="logo-text">AgroLens</span>
+  </div>
+
+  <div class="nav-links">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#how-it-works" class="nav-link">How It Works</a>
+
+    <!-- 🌍 LANGUAGE SWITCHER -->
+    <select id="languageSelect" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="hi">Hindi</option>
+    </select>
+
+  </div>
+
+</nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <!--
+    The first big section farmers see.
+    "Hero" = the most important visual/message on the page.
+  -->
+  <section class="hero">
+
+    <!-- Decorative background blobs (pure CSS, no images needed) -->
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main hero content -->
+    <div class="hero-content">
+
+      <!-- Badge above the title -->
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered · WhatsApp · Free to Use
+      </div>
+
+      <!-- Main heading -->
+      <h1 class="hero-title">
+        “Your crop doctor <br />
+        <span class="title-highlight">in one photo.”</span><br />
+      </h1>
+
+      <!-- Subtext explaining the product -->
+      <p class="hero-subtitle">
+        Send a photo of your crop on WhatsApp. Our AI instantly identifies
+        the disease, confidence level, treatment plan, and prevention tips —
+        also in <strong>ಕನ್ನಡ (Kannada)</strong>.
+      </p>
+
+      <!-- THE MAIN ACTION BUTTON -->
+      <!--
+        When the farmer clicks this, script.js opens WhatsApp.
+        data-phone is your Twilio WhatsApp number (update it in script.js too).
+      -->
+      <button class="btn-diagnose" id="startBtn" onclick="openWhatsApp()">
+        <span class="btn-icon">📱</span>
+        Start Diagnosis on WhatsApp
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <!-- Small reassurance text below the button -->
+      <p class="hero-note">
+        ✅ No app download needed &nbsp;·&nbsp; ✅ Works on any phone &nbsp;·&nbsp; ✅ Free
+      </p>
+
+    </div>
+
+    <!-- Hero illustration / visual on the right side -->
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <!-- Simulated WhatsApp chat preview -->
+          <div class="chat-header">
+            <div class="chat-avatar">🌾</div>
+            <div class="chat-info">
+              <div class="chat-name">AgroLens AI</div>
+              <div class="chat-status">● Online</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="chat-bubble farmer">
+              📸 <em>[Crop photo sent]</em>
+            </div>
+            <div class="chat-bubble ai">
+              🔍 <strong>Disease:</strong> Leaf Blight<br/>
+              📊 <strong>Confidence:</strong> 94%<br/>
+              💊 <strong>Treatment:</strong> Apply Mancozeb...<br/>
+              🌿 <strong>ರೋಗ:</strong> ಎಲೆ ಬ್ಲೈಟ್
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== STATS BAR ===================== -->
+  <!-- Quick trust-building numbers -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number">50+</span>
+      <span class="stat-label">Crop Diseases Detected</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">95%</span>
+      <span class="stat-label">Accuracy Rate</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">&lt;30s</span>
+      <span class="stat-label">Response Time</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-number">2</span>
+      <span class="stat-label">Languages Supported</span>
+    </div>
+  </div>
+  <!-- ===================== ABOUT SECTION ===================== -->
+<section class="about-section" id="about">
+
+  <div class="about-container">
+
+    <!-- Left Side -->
+    <div class="about-image">
+      <div class="about-illustration">
+        🌾 🤖
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="about-content">
+
+      <span class="section-tag">ABOUT AGROLENS</span>
+
+      <h2 class="about-title">
+        AI-Powered Crop Disease Detection
+      </h2>
+
+      <p class="about-text">
+        AgroLens helps farmers identify crop diseases instantly using WhatsApp.
+        Farmers simply send a crop photo, and our AI analyzes the disease,
+        severity, and treatment within seconds.
+
+        Our mission is to make agricultural guidance accessible, affordable,
+        and available in local languages like Kannada.
+      </p>
+
+      <div class="about-features">
+
+        <div class="feature-item">
+          ✅ Instant AI Disease Detection
+        </div>
+
+        <div class="feature-item">
+          ✅ WhatsApp-Based Diagnosis
+        </div>
+
+        <div class="feature-item">
+          ✅ Kannada Language Support
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+        
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <!--
+    Step-by-step explanation so farmers understand the process.
+    Each "step card" shows one action.
+  -->
+  <section class="how-it-works" id="how-it-works">
+
+    <div class="section-header">
+      <span class="section-tag">Simple Process</span>
+      <h2 class="section-title">How AgroLens Works</h2>
+      <p class="section-subtitle">Four simple steps from photo to diagnosis</p>
+    </div>
+
+    <div class="steps-grid">
+
+      <!-- Step 1 -->
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-icon">📸</div>
+        <h3 class="step-title">Take a Photo</h3>
+        <p class="step-desc">
+          Take a clear photo of the affected leaf, stem, or fruit of your crop using your mobile phone.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-icon">💬</div>
+        <h3 class="step-title">Send on WhatsApp</h3>
+        <p class="step-desc">
+          Click "Start Diagnosis" below. It opens WhatsApp automatically. Just send your photo there.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-icon">🤖</div>
+        <h3 class="step-title">AI Analyzes It</h3>
+        <p class="step-desc">
+          Our Claude Vision AI examines the image and identifies the disease, cause, and severity in seconds.
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-card">
+        <div class="step-number">04</div>
+        <div class="step-icon">📋</div>
+        <h3 class="step-title">Get Full Report</h3>
+        <p class="step-desc">
+          Receive disease name, confidence %, treatment steps, prevention tips — in English and Kannada.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Second CTA button in the how-it-works section -->
+    <div class="cta-center">
+      <button class="btn-diagnose secondary" onclick="openWhatsApp()">
+        <span class="btn-icon">🌾</span>
+        Try It Now — It's Free
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ===================== SAMPLE RESPONSE ===================== -->
+  <!--
+    Shows farmers exactly what the AI reply looks like.
+    Builds trust and removes fear of the unknown.
+  -->
+  <section class="sample-section">
+
+    <div class="section-header">
+      <span class="section-tag">Sample AI Report</span>
+      <h2 class="section-title">What You'll Receive</h2>
+    </div>
+
+    <div class="sample-card">
+
+      <div class="sample-top">
+        <div class="sample-icon">🍃</div>
+        <div class="sample-meta">
+          <div class="sample-disease">Tomato Early Blight</div>
+          <div class="confidence-bar-wrap">
+            <div class="confidence-label">AI Confidence</div>
+            <div class="confidence-bar">
+              <div class="confidence-fill" style="width: 92%"></div>
+            </div>
+            <div class="confidence-value">92%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sample-grid">
+
+        <div class="sample-block">
+          <div class="block-icon">🦠</div>
+          <div class="block-title">Disease Name</div>
+          <div class="block-text">Alternaria solani (Early Blight)</div>
+        </div>
+
+        <div class="sample-block">
+          <div class="block-icon">💊</div>
+          <div class="block-title">Treatment</div>
+          <div class="block-text">Apply Mancozeb 75% WP @ 2g/litre of water. Spray every 7–10 days.</div>
+        </div>
+
+        <div class="sample-block">
+          <div class="block-icon">🛡️</div>
+          <div class="block-title">Prevention</div>
+          <div class="block-text">Rotate crops yearly. Remove infected leaves. Avoid overhead irrigation.</div>
+        </div>
+
+        <div class="sample-block kannada-block">
+          <div class="block-icon">🔤</div>
+          <div class="block-title">ಕನ್ನಡ ಭಾಷೆಯಲ್ಲಿ (In Kannada)</div>
+          <div class="block-text kannada-text">
+            ರೋಗ: ಟೊಮೆಟೊ ಆರ್ಲಿ ಬ್ಲೈಟ್<br/>
+            ಚಿಕಿತ್ಸೆ: ಮ್ಯಾಂಕೋಜೆಬ್ ಔಷಧ ಸಿಂಪಡಿಸಿ<br/>
+            ತಡೆಗಟ್ಟುವಿಕೆ: ಸೋಂಕಿತ ಎಲೆಗಳನ್ನು ತೆಗೆಯಿರಿ
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <span>🌿</span> AgroLens
+    </div>
+    <p class="footer-tagline">Empowering farmers with AI — one photo at a time.</p>
+  </footer>
+
+  <!-- Load our JavaScript file last (after HTML is ready) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
